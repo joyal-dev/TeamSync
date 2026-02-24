@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Remote Work Time Zone Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="app-logo"><span>🌍</span> TeamSync</h1>
+  <div class="container">
+
+    <div class="controls-wrapper">
+      <!-- Add Location -->
+      <div class="control-group">
+        <label for="timezoneSelect">Add Team Location</label>
+        <div class="input-group">
+          <select id="timezoneSelect"></select>
+          <button onclick="addTimezone()">Add</button>
+        </div>
+      </div>
+
+      <!-- Time Slider -->
+      <div class="control-group" style="flex: 2;">
+        <label for="timeSlider">Base Time (Your Local Time)</label>
+        <div class="input-group" style="align-items: center;">
+          <input type="range" min="0" max="23" value="12" id="timeSlider">
+          <span id="selectedHour" class="time-display">12:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:var(--slot-work)"></span> Work (9-17)</div>
+      <div class="legend-item"><span class="dot" style="background:var(--slot-shoulder)"></span> Shoulder Hours (7-9)</div>
+      <div class="legend-item"><span class="dot" style="background:var(--slot-evening)"></span> Evening (17-20)</div>
+      <div class="legend-item"><span class="dot" style="background:var(--slot-night)"></span> Night</div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
